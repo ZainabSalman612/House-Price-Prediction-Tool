@@ -42,10 +42,12 @@ for col in categorical_cols:
         # If no mode exists (all unique values or all NaN), fill with 'Unknown'
         df[col] = df[col].fillna('Unknown')
 
-# Encode categorical columns
+# Encode categorical columns and save encoders
+encoders = {}
 for col in categorical_cols:
     encoder = LabelEncoder()
     df[col] = encoder.fit_transform(df[col])
+    encoders[col] = encoder
 
 print(df.isnull().sum())
 print(df.head())
@@ -82,7 +84,12 @@ model_path = model_dir / "model.pkl"
 with open(model_path, "wb") as file:
     pickle.dump(model, file)
 
-print("Model saved successfully!")
+# Save encoders
+encoders_path = model_dir / "encoders.pkl"
+with open(encoders_path, "wb") as file:
+    pickle.dump(encoders, file)
+
+print("Model and encoders saved successfully!")
 
 
 
